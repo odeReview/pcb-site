@@ -68,24 +68,17 @@ npx wrangler deploy --config dist/server/wrangler.json
 
 ---
 
-## 四、上线到"客户能用"（还需 3 步，需要你参与）
+## 四、上线到"客户能用"（已完成）
 
-当前 `keystatic.config.ts` 是 `storage: local`（仅本地开发可写）。要让**客户在浏览器里改内容并自动上线**，必须：
+当前 `keystatic.config.ts` 是 `storage: { kind: 'github', repo: 'odeReview/pcb-site' }`，后台登录走 GitHub OAuth。
 
-### 步骤 1：建 Git 远程仓库（GitHub/GitLab 都行，免费）
-把本项目推到远程仓库（`git remote add origin <你的仓库地址> && git push -u origin main`）。
+**已上线：** `https://yourcompany-keystatic.vinlinwu.workers.dev`
+- 后台：`/keystatic` → **Log in with GitHub** → 改内容 → Save 自动提交 GitHub → CI 自动构建部署 → 自动上线
+- 部署工作流：`.github/workflows/deploy.yml`（push 到 main → build → `wrangler deploy`）
+- Cloudflare Worker secrets（OAuth 用）：`KEYSTATIC_GITHUB_CLIENT_ID` / `KEYSTATIC_GITHUB_CLIENT_SECRET` / `KEYSTATIC_SECRET`
+- GitHub repo secrets：`CF_API_TOKEN` / `CF_ACCOUNT_ID`
 
-### 步骤 2：改 `keystatic.config.ts` 为 github 存储
-```ts
-storage: { kind: 'github', repo: '<你的账号>/<你的仓库名>' }
-```
-
-### 步骤 3：配 GitHub OAuth App + CI 密钥
-1. GitHub → Settings → Developer settings → OAuth Apps → New → 回调地址填你的域名 + `/api/keystatic/github/callback`。
-2. 把 OAuth `Client ID/Secret` 设到 Worker 环境变量（`KEYSTATIC_GITHUB_CLIENT_ID` / `KEYSTATIC_GITHUB_CLIENT_SECRET`）。
-3. 仓库 Secrets 加 `CF_API_TOKEN`、`CF_ACCOUNT_ID`（`.github/workflows/deploy.yml` 用它们在 push 后自动部署）。
-
-**完成 3 步后**：客户在 `https://yourcompany-keystatic.vinlinwu.workers.dev/keystatic` 登录 GitHub 改内容 → 自动提交 → CI 自动上线。全程 0 元。
+> 若换新客户站：复制本仓库 → 改 `keystatic.config.ts` 的 `repo` 指向新客户仓库 → 换 OAuth App 回调 → 部署新 Worker。
 
 ---
 
