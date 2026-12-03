@@ -1,0 +1,228 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { company } from "../data/site.js";
+import { getFaqs } from "../lib/content.js";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+
+// 常见问题（后台可编辑，返回 groups 数组）
+const faqs = await getFaqs();
+
+// FAQPage 结构化数据
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.flatMap((g) =>
+    g.items.map((i) => ({
+      "@type": "Question",
+      name: i.q,
+      acceptedAnswer: { "@type": "Answer", text: i.a },
+    }))
+  ),
+};
+---
+
+<Layout
+  title={`FAQ - ${company.name}`}
+  description="Frequently asked questions about ordering PCBs from China: pricing, MOQ, lead time, quality, certifications and technical support."
+  keywords="PCB FAQ, PCB ordering, PCB MOQ, PCB lead time, PCB quality, buy PCB from China"
+  schema={faqSchema}
+>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Frequently Asked Questions</h1>
+      <p>Everything overseas buyers need to know about ordering PCBs from us. Can't find your answer? Contact our team anytime.</p>
+    </div>
+  </section>
+
+  <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "FAQ" }]} />
+
+  <section class="section">
+    <div class="container">
+      <div class="faq-layout">
+        <aside class="faq-nav">
+          <h3>Categories</h3>
+          {faqs.map((g) => (
+            <a href={`#${g.category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>{g.category}</a>
+          ))}
+        </aside>
+
+        <div class="faq-content">
+          {faqs.map((g) => (
+            <div class="faq-group" id={g.category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}>
+              <h2>{g.category}</h2>
+              <div class="faq-list">
+                {g.items.map((f, i) => {
+                  const qid = `faqq-${g.category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${i}`;
+                  const aid = `faqa-${g.category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${i}`;
+                  const open = i === 0 && g === faqs[0];
+                  return (
+                    <div class="faq-item" data-open={open ? "true" : "false"}>
+                      <button class="faq-q" id={qid} aria-expanded={open ? "true" : "false"} aria-controls={aid}>
+                        {f.q}
+                      </button>
+                      <div class="faq-a" id={aid} role="region" aria-labelledby={qid}>
+                        <div class="faq-a-inner">
+                          <p>{f.a}</p>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner title="Still Have Questions?" subtitle="Our team is ready to help with pricing, lead time and technical advice." buttonText="Ask Our Team" />
+</Layout>
+
+<style>
+  .faq-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .faq-nav {
+    position: sticky;
+    top: 96px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+  .faq-nav h3 {
+    font-size: 1.05rem;
+    margin-bottom: 16px;
+  }
+  .faq-nav a {
+    display: block;
+    color: var(--muted);
+    padding: 10px 0;
+    font-weight: 500;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.95rem;
+  }
+  .faq-nav a:hover {
+    color: var(--primary);
+  }
+
+  .faq-group {
+    margin-bottom: 48px;
+  }
+  .faq-group:last-child {
+    margin-bottom: 0;
+  }
+  .faq-group h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--primary-light);
+  }
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .faq-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    overflow: hidden;
+  }
+  .faq-q {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    font-size: 1.02rem;
+    color: var(--text);
+    position: relative;
+    padding: 0 30px 0 0;
+  }
+  .faq-q::after {
+    content: "+";
+    position: absolute;
+    right: 0;
+    top: 0;
+    font-size: 1.4rem;
+    color: var(--primary);
+    font-weight: 400;
+    transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .faq-item[data-open="true"] .faq-q::after {
+    content: "−";
+    transform: rotate(0deg);
+  }
+  .faq-a {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .faq-item[data-open="true"] .faq-a {
+    grid-template-rows: 1fr;
+  }
+  .faq-a-inner {
+    overflow: hidden;
+    min-height: 0;
+  }
+  .faq-a-inner p {
+    color: var(--muted);
+    margin-top: 12px;
+    font-size: 0.95rem;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.25s ease 0.15s, transform 0.25s ease 0.15s;
+  }
+  .faq-item[data-open="true"] .faq-a-inner p {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .faq-item[data-open="true"] {
+    border-color: var(--primary-light);
+  }
+
+  @media (max-width: 820px) {
+    .faq-layout {
+      grid-template-columns: 1fr;
+    }
+    .faq-nav {
+      position: static;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 16px;
+    }
+    .faq-nav h3 {
+      width: 100%;
+      margin-bottom: 4px;
+    }
+    .faq-nav a {
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      margin: 0;
+    }
+  }
+</style>
+
+<script>
+  // FAQ 手风琴：点击切换展开/收起（连续动画）
+  document.querySelectorAll(".faq-item").forEach((item) => {
+    const btn = item.querySelector(".faq-q");
+    btn?.addEventListener("click", () => {
+      const isOpen = item.dataset.open === "true";
+      item.dataset.open = isOpen ? "false" : "true";
+      btn.setAttribute("aria-expanded", isOpen ? "false" : "true");
+    });
+  });
+</script>

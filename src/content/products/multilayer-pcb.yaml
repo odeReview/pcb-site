@@ -1,0 +1,48 @@
+slug: multilayer-pcb
+name: Multilayer PCB
+category: Standard PCB
+categorySlug: standard-pcb
+tag: Hot Sale
+image: /images/products/multilayer-pcb.svg
+short: 4-24 layer FR-4 boards for industrial, communication and consumer electronics.
+summary: Our multilayer PCBs stack 4 to 24 layers of copper and dielectric material to deliver higher routing density
+  and improved signal integrity. With precise impedance control and reliable through-hole technology, they are the ideal
+  choice for complex, high-performance electronic assemblies.
+features:
+  - "Layer count: 4 to 24 layers"
+  - "Min line width / spacing: 3 / 3 mil"
+  - "Min hole size: 0.10 mm"
+  - "Board thickness: 0.6 - 3.2 mm"
+  - "Impedance control: ±10%"
+specs:
+  - key: Layer Count
+    value: 4 - 24 layers
+  - key: Material
+    value: FR-4 (Tg 130-180°C)
+  - key: Copper Thickness
+    value: 0.5 - 4 oz
+  - key: Min Line Width / Spacing
+    value: 3 / 3 mil
+  - key: Min Hole Size
+    value: 0.10 mm
+  - key: Board Thickness
+    value: 0.6 - 3.2 mm
+  - key: Surface Finish
+    value: HASL, ENIG, OSP, Immersion Silver
+  - key: Soldermask
+    value: Green, Blue, Black, Red, White
+applications:
+  - Industrial Control Systems
+  - Telecommunications
+  - Consumer Electronics
+  - Medical Devices
+  - Automotive Electronics
+faq:
+  - q: What is the maximum number of layers you can produce?
+    a: We support up to 24 layers. For boards beyond 24 layers, please contact our engineering team for a feasibility
+      review.
+  - q: What is your minimum order quantity for multilayer PCBs?
+    a: Our MOQ is low and flexible. We accept prototype orders as small as 5 pieces, allowing you to test the market
+      risk-free.
+  - q: Can you provide impedance-controlled multilayer boards?
+    a: Yes. We offer impedance control with a tolerance of ±10% and can provide a test report with your order.

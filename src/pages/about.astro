@@ -1,0 +1,377 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { company, capabilities, certifications, stats, qualityControl, serviceProcess } from "../data/site.js";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+---
+
+<Layout
+  title={`About Us - ${company.name}`}
+  description={`Learn about our PCB manufacturing capabilities, production experience, quality control and service process. Founded in ${company.founded}.`}
+  keywords="PCB manufacturer, PCB factory, China PCB company, PCB production capability, quality control"
+>
+  <section class="page-hero">
+    <div class="container">
+      <h1>About Us</h1>
+      <p>A professional PCB manufacturer committed to quality, reliability and customer success since {company.founded}.</p>
+    </div>
+  </section>
+
+  <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "About Us" }]} />
+
+  <!-- 公司介绍 -->
+  <section class="section">
+    <div class="container about-grid">
+      <div class="about-text">
+        <div class="eyebrow">Who We Are</div>
+        <h2>Your Trusted PCB Manufacturing Partner</h2>
+        <p>
+          {company.name} is a professional printed circuit board manufacturer based in Shenzhen, China. Since {company.founded}, we have
+          focused on producing high-quality PCBs for customers in the industrial, communications, automotive, medical and LED
+          lighting sectors.
+        </p>
+        <p>
+          With a modern production facility and a dedicated engineering team, we provide a full range of services from prototyping
+          to high-volume mass production. Our strict quality control system ensures every board meets international standards.
+        </p>
+        <div class="exp-badge">
+          <span class="exp-num">{new Date().getFullYear() - company.founded}+</span>
+          <span class="exp-label">Years of PCB Manufacturing Experience</span>
+        </div>
+      </div>
+
+      <div class="about-visual">
+        <div class="facility">
+          <div class="facility-badge">{new Date().getFullYear() - company.founded}+</div>
+          <div class="facility-label">Years Experience</div>
+        </div>
+        <div class="facility">
+          <div class="facility-badge">24h</div>
+          <div class="facility-label">Prototype Lead Time</div>
+        </div>
+        <div class="facility">
+          <div class="facility-badge">98%</div>
+          <div class="facility-label">On-Time Delivery</div>
+        </div>
+        <div class="facility">
+          <div class="facility-badge">100%</div>
+          <div class="facility-label">Electrical Test</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 产能参数 -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Capabilities</div>
+        <h2>Our Production Capabilities</h2>
+        <p>Advanced equipment and experienced engineers deliver boards that meet your exact specifications.</p>
+      </div>
+      <div class="cap-table">
+        {capabilities.map((c) => (
+          <div class="cap-row">
+            <div class="cap-key">{c.key}</div>
+            <div class="cap-value">{c.value}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 质量控制 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Quality Control</div>
+        <h2>Strict Quality at Every Stage</h2>
+        <p>Our quality system guarantees consistent, reliable boards batch after batch.</p>
+      </div>
+      <div class="grid qc-grid">
+        {qualityControl.map((q) => (
+          <div class="card qc-card">
+            <div class="qc-num">0{qualityControl.indexOf(q) + 1}</div>
+            <h3>{q.title}</h3>
+            <p>{q.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 服务流程 -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Service Process</div>
+        <h2>How We Serve You</h2>
+        <p>A clear, transparent process from first contact to after-sales support.</p>
+      </div>
+      <div class="svc-grid">
+        {serviceProcess.map((s, i) => (
+          <div class="svc-step">
+            <div class="svc-num">{String(i + 1).padStart(2, "0")}</div>
+            <h3>{s.title}</h3>
+            <p>{s.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 认证 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Certifications</div>
+        <h2>Quality You Can Rely On</h2>
+        <p>We are certified to international quality and environmental standards.</p>
+      </div>
+      <div class="grid cert-grid">
+        {certifications.map((c) => (
+          <div class="cert-card">
+            <div class="cert-icon">✓</div>
+            <span>{c}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据 -->
+  <section class="stats">
+    <div class="container stats-grid">
+      {stats.map((s) => (
+        <div class="stat">
+          <div class="stat-value">{s.value}</div>
+          <div class="stat-label">{s.label}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <CtaBanner title="Let's Work Together" subtitle="Contact us to discuss your project and receive a free quotation." buttonText="Get In Touch" />
+</Layout>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .eyebrow {
+    color: var(--accent-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .about-text h2 {
+    font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+    margin-bottom: 18px;
+  }
+  .about-text p {
+    color: var(--muted);
+    margin-bottom: 16px;
+    font-size: 1.02rem;
+  }
+  .exp-badge {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--primary-light);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-top: 20px;
+  }
+  .exp-num {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .exp-label {
+    font-weight: 600;
+    color: var(--text);
+    font-size: 1rem;
+  }
+
+  .about-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .facility {
+    background: linear-gradient(135deg, var(--dark), var(--primary-dark));
+    border-radius: var(--radius);
+    padding: 34px 24px;
+    text-align: center;
+    color: #fff;
+  }
+  .facility:nth-child(1) {
+    grid-row: span 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .facility-badge {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .facility-label {
+    margin-top: 6px;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .cap-table {
+    max-width: 820px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .cap-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 26px;
+    border-bottom: 1px solid var(--border);
+    gap: 20px;
+  }
+  .cap-row:last-child {
+    border-bottom: none;
+  }
+  .cap-row:nth-child(even) {
+    background: var(--bg-alt);
+  }
+  .cap-key {
+    font-weight: 600;
+    color: var(--text);
+  }
+  .cap-value {
+    color: var(--primary);
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .qc-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .qc-num {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--primary-light);
+    margin-bottom: 10px;
+  }
+  .qc-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+  }
+  .qc-card p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin: 0;
+  }
+
+  .svc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .svc-step {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+    text-align: center;
+  }
+  .svc-num {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .svc-step h3 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+  .svc-step p {
+    color: var(--muted);
+    font-size: 0.93rem;
+    margin: 0;
+  }
+
+  .cert-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .cert-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  .cert-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .stats {
+    background: #fff;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 44px 0;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    text-align: center;
+  }
+  .stat-value {
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .stat-label {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-top: 6px;
+  }
+
+  @media (max-width: 820px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+    .cert-grid,
+    .qc-grid,
+    .svc-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .stats-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .cert-grid,
+    .qc-grid,
+    .svc-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

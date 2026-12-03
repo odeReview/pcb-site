@@ -1,0 +1,239 @@
+/* ============================================================
+   全局样式：网站配色、字体、基础布局
+   ============================================================ */
+:root {
+  --primary: #0a66c2;
+  --primary-dark: #084e94;
+  --primary-light: #e8f1fb;
+  --accent: #00b8a9;
+  --accent-dark: #009b8e;
+  --bg: #ffffff;
+  --bg-alt: #f5f8fc;
+  --text: #17243a;
+  --muted: #5b6b82;
+  --border: #e3e9f2;
+  --dark: #0d1b2e;
+  --radius: 10px;
+  --shadow: 0 4px 20px rgba(13, 27, 46, 0.08);
+  --shadow-lg: 0 12px 40px rgba(13, 27, 46, 0.12);
+  --maxw: 1140px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+/* 键盘焦点可见指示（无障碍）：仅键盘导航时显示，不影响鼠标 */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.2;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 80px 0;
+}
+
+.section-alt {
+  background: var(--bg-alt);
+}
+
+.section-head {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 56px;
+}
+
+.section-head .eyebrow {
+  color: var(--accent-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.section-head h2 {
+  font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+  margin-bottom: 14px;
+}
+
+.section-head p {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+/* 按钮 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 28px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-accent:hover {
+  background: var(--accent-dark);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+}
+.btn-ghost:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* 通用网格 */
+.grid {
+  display: grid;
+  gap: 24px;
+}
+
+/* 页面顶部横幅 */
+.page-hero {
+  background: linear-gradient(135deg, var(--dark), var(--primary-dark));
+  color: #fff;
+  padding: 72px 0;
+}
+.page-hero h1 {
+  color: #fff;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  margin-bottom: 12px;
+}
+.page-hero p {
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 640px;
+  font-size: 1.08rem;
+}
+
+/* 卡片 */
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+  border-color: transparent;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+}
+.tag-hot {
+  background: #ffe9e3;
+  color: #d63a1e;
+}
+.tag-new {
+  background: #e3f7f5;
+  color: var(--accent-dark);
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 56px 0;
+  }
+  .container {
+    padding: 0 20px;
+  }
+}
+
+/* ============================================================
+   减弱动态效果（无障碍）：移除位移/缩放，仅保留约 150ms 淡入淡出
+   ============================================================ */
+/* 移动菜单打开时锁定页面滚动 */
+body.menu-open {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.15s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.15s !important;
+    scroll-behavior: auto !important;
+  }
+  /* 悬停等位移/缩放效果改为无位移 */
+  .btn:hover,
+  .card:hover {
+    transform: none !important;
+  }
+  .product-img img,
+  .card:hover .product-img img {
+    transform: none !important;
+  }
+  .mobile-menu {
+    transform: none !important;
+  }
+}

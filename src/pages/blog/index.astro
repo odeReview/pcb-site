@@ -1,0 +1,149 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { company } from "../../data/site.js";
+import { getSanityPosts, formatDate } from "../../lib/content.js";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import CtaBanner from "../../components/CtaBanner.astro";
+
+const posts = await getSanityPosts();
+---
+
+<Layout
+  title={`Blog - ${company.name}`}
+  description="Industry knowledge and PCB buying guides for overseas buyers. Learn about PCB layers, surface finishes and how to choose a reliable manufacturer."
+  keywords="PCB blog, PCB buying guide, PCB knowledge, PCB industry, how to choose PCB manufacturer"
+>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Blog</h1>
+      <p>Industry knowledge and practical buying guides to help you make smarter PCB sourcing decisions.</p>
+    </div>
+  </section>
+
+  <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Blog" }]} />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid blog-grid">
+        {posts.map((post, i) => (
+          <a href={`/blog/${post.slug}/`} class={`card post-card ${i === 0 ? "featured" : ""}`}>
+            <div class="post-img">
+              <img src={post.image} alt={post.title} loading="lazy" width="400" height="200" />
+              <span class="post-cat">{post.category}</span>
+            </div>
+            <div class="post-body">
+              <div class="post-meta">
+                <span>{formatDate(post.date)}</span>
+                <span>·</span>
+                <span>{post.readTime}</span>
+              </div>
+              <h2>{post.title}</h2>
+              <p>{post.excerpt}</p>
+              <span class="post-link">Read More →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner title="Need Expert Advice?" subtitle="Contact our engineering team for free guidance on your PCB project." buttonText="Contact Us" />
+</Layout>
+
+<style>
+  .blog-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+  .post-card {
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .post-card.featured {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+  .post-img {
+    position: relative;
+    background: var(--bg-alt);
+    overflow: hidden;
+  }
+  .post-card:not(.featured) .post-img {
+    aspect-ratio: 16 / 9;
+  }
+  .post-card.featured .post-img {
+    width: 45%;
+    min-height: 280px;
+  }
+  .post-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  .post-card:hover .post-img img {
+    transform: scale(1.05);
+  }
+  .post-cat {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 20px;
+  }
+  .post-body {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .post-card.featured .post-body {
+    padding: 36px;
+    justify-content: center;
+  }
+  .post-meta {
+    color: var(--muted);
+    font-size: 0.85rem;
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .post-body h2 {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+  .post-card.featured h2 {
+    font-size: 1.8rem;
+  }
+  .post-body p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 18px;
+  }
+  .post-link {
+    margin-top: auto;
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  @media (max-width: 820px) {
+    .blog-grid {
+      grid-template-columns: 1fr;
+    }
+    .post-card.featured {
+      flex-direction: column;
+    }
+    .post-card.featured .post-img {
+      width: 100%;
+      min-height: 0;
+      aspect-ratio: 16 / 9;
+    }
+  }
+</style>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1b2e"/><stop offset="100%" stop-color="#0a66c2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1200" height="10" fill="#00b8a9"/>
+  <text x="90" y="300" font-family="Segoe UI, Arial" font-size="76" font-weight="800" fill="#fff">YourCompany</text>
+  <text x="90" y="370" font-family="Segoe UI, Arial" font-size="34" fill="#8fd3ff">Professional PCB Manufacturer &amp; Exporter</text>
+</svg>

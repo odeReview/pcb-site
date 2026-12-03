@@ -1,0 +1,46 @@
+slug: hdi-pcb
+name: HDI PCB
+category: Advanced PCB
+categorySlug: advanced-pcb
+tag: New
+image: /images/products/hdi-pcb.svg
+short: High-density interconnect boards with microvias for compact, high-performance devices.
+summary: HDI (High-Density Interconnect) PCBs use laser-drilled microvias, blind and buried vias to pack more routing
+  into a smaller area. They are essential for smartphones, tablets, wearables and medical devices where space is at a
+  premium and performance is critical.
+features:
+  - "Micro via size: 0.10 mm"
+  - "Line width / spacing: 2 / 2 mil"
+  - Blind & buried via support
+  - "Impedance tolerance: ±10%"
+  - Laser drilling capability
+specs:
+  - key: Layer Count
+    value: 4 - 20+ layers
+  - key: Material
+    value: FR-4, High-Tg FR-4
+  - key: Min Line Width / Spacing
+    value: 2 / 2 mil
+  - key: Min Micro Via Size
+    value: 0.10 mm
+  - key: Via Technology
+    value: Laser via, Blind / Buried via
+  - key: Board Thickness
+    value: 0.4 - 2.0 mm
+  - key: Surface Finish
+    value: ENIG, OSP, Immersion Silver
+  - key: Impedance Tolerance
+    value: ±10%
+applications:
+  - Smartphones & Tablets
+  - Wearable Devices
+  - Medical Equipment
+  - High-Speed Computing
+  - Aerospace & Defense
+faq:
+  - q: What is the smallest trace width you can achieve on HDI boards?
+    a: We can produce line width and spacing down to 2 / 2 mil (0.05 mm) on HDI boards.
+  - q: What micro via size can you drill?
+    a: Our laser drilling supports micro vias down to 0.10 mm, and we can stack vias for higher density.
+  - q: Do you support blind and buried vias?
+    a: Yes, we support both blind vias (laser drilled) and buried vias (mechanical or laser) in HDI builds.

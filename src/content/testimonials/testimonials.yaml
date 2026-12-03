@@ -1,0 +1,40 @@
+items:
+  - name: Michael Johnson
+    company: TechWave Solutions
+    country: United States
+    rating: 5
+    text: We've been working with this manufacturer for over 3 years. The board
+      quality is consistently excellent and their engineering team always helps
+      us improve our designs.
+  - name: Anna Schmidt
+    company: Elektronik GmbH
+    country: Germany
+    rating: 5
+    text: Very professional and reliable. Quotes are fast, delivery is always on
+      time, and the quality control reports give us full confidence in every
+      batch.
+  - name: David Lee
+    company: Suntech Electronics
+    country: Singapore
+    rating: 5
+    text: Great communication and flexible MOQ. They helped us launch a new product
+      line with a small first order, which made our market entry much easier.
+  - name: Carlos Martinez
+    company: InduControl S.A.
+    country: Mexico
+    rating: 5
+    text: From DFM feedback to after-sales support, the team is responsive and
+      knowledgeable. Their multilayer boards have performed flawlessly in our
+      industrial systems.
+  - name: Emma Wilson
+    company: BrightLux Lighting
+    country: United Kingdom
+    rating: 5
+    text: The aluminum LED boards are excellent quality and the thermal performance
+      is exactly as specified. Highly recommended for lighting manufacturers.
+  - name: Kenji Tanaka
+    company: AutoParts Japan
+    country: Japan
+    rating: 5
+    text: Impressive attention to detail and strict quality control. Our automotive
+      PCBs have passed all reliability testing with zero defects.

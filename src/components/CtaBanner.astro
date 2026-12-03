@@ -1,0 +1,49 @@
+---
+// ============================================================
+// 询盘 CTA 横幅组件：各页面底部复用
+// ============================================================
+import { company } from "../data/site.js";
+
+const {
+  title = "Ready to Get a Quote?",
+  subtitle = "Send us your PCB requirements today and receive a detailed quotation within 12 hours.",
+  buttonText = "Request a Quote",
+} = Astro.props;
+---
+
+<section class="cta">
+  <div class="container cta-inner">
+    <h2>{title}</h2>
+    <p>{subtitle}</p>
+    <div class="cta-actions">
+      <a href="/contact" class="btn btn-accent">{buttonText}</a>
+      <a href={`mailto:${company.email}`} class="btn btn-ghost">{company.email}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    padding: 76px 0;
+    text-align: center;
+    color: #fff;
+  }
+  .cta h2 {
+    color: #fff;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    margin-bottom: 14px;
+  }
+  .cta p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 30px;
+  }
+  .cta-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+</style>

@@ -1,0 +1,53 @@
+---
+// ============================================================
+// SEO 组件：统一输出页面 SEO 元标签、OpenGraph、结构化数据
+// 用法：<Seo title="" description="" keywords="" schema={...} />
+// ============================================================
+import { company } from "../data/site.js";
+import { getPageSeo } from "../lib/content.js";
+
+const {
+  title,
+  description,
+  keywords = "",
+  ogType = "website",
+  image = "/images/og-default.svg",
+  schema = null,
+} = Astro.props;
+
+// 每页 SEO：后台 pageSeo 有记录则覆盖该页的标题/描述/关键词
+const pageSeo = await getPageSeo(Astro.url.pathname);
+const finalTitle = pageSeo?.title || title;
+const finalDesc = pageSeo?.description || description;
+const finalKeywords = pageSeo?.keywords || keywords;
+
+const site = Astro.site ?? Astro.url.origin;
+const canonical = new URL(Astro.url.pathname, site);
+const ogImage = new URL(image, site);
+---
+
+<title>{finalTitle}</title>
+<meta name="description" content={finalDesc} />
+{finalKeywords && <meta name="keywords" content={finalKeywords} />}
+<link rel="canonical" href={canonical} />
+<meta name="robots" content="index, follow" />
+
+<!-- OpenGraph -->
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content={company.name} />
+<meta property="og:title" content={finalTitle} />
+<meta property="og:description" content={finalDesc} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:locale" content="en_US" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={finalTitle} />
+<meta name="twitter:description" content={finalDesc} />
+<meta name="twitter:image" content={ogImage} />
+
+<!-- 结构化数据 -->
+{schema && (
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+)}

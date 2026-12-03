@@ -1,0 +1,47 @@
+slug: heavy-copper-pcb
+name: Heavy Copper PCB
+category: Special PCB
+categorySlug: special-pcb
+tag: ""
+image: /images/products/heavy-copper-pcb.svg
+short: Thick-copper boards for high-current power electronics and reliable thermal handling.
+summary: Heavy copper PCBs use copper weights from 4 oz up to 12 oz to carry high current and dissipate heat
+  efficiently. They are built for power electronics, motor drives, industrial controls and automotive power systems
+  where reliability under load is essential.
+features:
+  - "Copper weight: 4 - 12 oz"
+  - High current carrying capacity
+  - Excellent thermal management
+  - Robust plated through holes
+  - UL recognized construction
+specs:
+  - key: Copper Weight
+    value: 4 - 12 oz (outer)
+  - key: Layer Count
+    value: 1 - 12 layers
+  - key: Board Thickness
+    value: 1.0 - 6.0 mm
+  - key: Min Hole Size
+    value: 0.30 mm
+  - key: Surface Finish
+    value: HASL, ENIG, OSP
+  - key: Current Capacity
+    value: High current design
+  - key: Soldermask
+    value: Green, Black, Red
+  - key: Test
+    value: 100% electrical test
+applications:
+  - Power Electronics
+  - Motor Drives & Inverters
+  - Industrial Controls
+  - Automotive Power Systems
+  - Renewable Energy
+faq:
+  - q: What is the maximum copper weight you can produce?
+    a: We produce copper weights up to 12 oz on outer layers and up to 6 oz on inner layers.
+  - q: Can heavy copper boards handle high current?
+    a: Yes. Heavy copper provides a larger conductive cross-section, allowing the board to carry high current with less heat
+      rise.
+  - q: Do you provide thermal relief for heavy copper boards?
+    a: Yes, our DFM engineers design appropriate thermal relief and copper balancing to avoid issues during assembly.

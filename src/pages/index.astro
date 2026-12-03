@@ -1,0 +1,546 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { company, stats, advantages, processSteps } from "../data/site.js";
+import { productCategories as defaultCategories } from "../data/categories.js";
+import { getSanityProducts, getCategories, getHero, getApplications, getTestimonials } from "../lib/content.js";
+import ProductCard from "../components/ProductCard.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+
+const products = await getSanityProducts();
+const sanityCats = await getCategories();
+const productCategories = sanityCats.length ? sanityCats : defaultCategories;
+
+// 应用场景 + 客户评价（后台可编辑）
+const applications = await getApplications();
+const testimonials = await getTestimonials();
+
+// 首页首屏（后台可编辑，带兜底）
+const hero = (await getHero()) || {};
+const heroBadge = hero.badge || "ISO 9001 / UL Certified Manufacturer";
+const heroTitle1 = hero.title1 || "High-Quality PCBs";
+const heroTitle2 = hero.title2 || "Exported Worldwide";
+const heroSubtitle = hero.subtitle || company.shortDesc;
+const heroCtaText = hero.ctaText || "Get a Free Quote";
+const heroCtaLink = hero.ctaLink || "/contact";
+const heroSecText = hero.secondaryText || "View Products";
+const heroSecLink = hero.secondaryLink || "/products";
+const heroTrust = Array.isArray(hero.trust) && hero.trust.length ? hero.trust : ["✓ 24h Fast Quote", "✓ Free DFM Check", "✓ On-Time Delivery"];
+
+// 首页 Organization 结构化数据
+const orgSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: company.name,
+  legalName: company.legalName,
+  url: company.website,
+  logo: new URL(company.logo, Astro.site),
+  email: company.email,
+  telephone: company.phone,
+  foundingDate: String(company.founded),
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: company.address,
+    addressLocality: "Shenzhen",
+    addressCountry: "CN",
+  },
+  sameAs: [],
+};
+---
+
+<Layout
+  title={`${company.name} | Professional PCB Manufacturer & Exporter`}
+  description={company.shortDesc}
+  keywords="PCB manufacturer, PCB factory China, multilayer PCB, HDI PCB, rigid flex PCB, aluminum PCB, custom PCB supplier, printed circuit board"
+  schema={orgSchema}
+>
+  <!-- ===== 主视觉区 Hero ===== -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <span class="hero-badge">{heroBadge}</span>
+        <h1>
+          {heroTitle1}<br />
+          <span class="highlight">{heroTitle2}</span>
+        </h1>
+        <p>{heroSubtitle}</p>
+        <div class="hero-actions">
+          <a href={heroCtaLink} class="btn btn-accent">{heroCtaText}</a>
+          <a href={heroSecLink} class="btn btn-ghost">{heroSecText}</a>
+        </div>
+        <div class="hero-trust">
+          {heroTrust.map((t) => <span>{t}</span>)}
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="board board-back"></div>
+        <div class="board board-front">
+          <div class="board-grid"></div>
+          <span class="chip chip1"></span>
+          <span class="chip chip2"></span>
+          <span class="chip chip3"></span>
+          <span class="trace t1"></span>
+          <span class="trace t2"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 核心数据 ===== -->
+  <section class="stats">
+    <div class="container stats-grid">
+      {stats.map((s) => (
+        <div class="stat">
+          <div class="stat-value">{s.value}</div>
+          <div class="stat-label">{s.label}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ===== 核心产品分类 ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Our Products</div>
+        <h2>PCB Solutions for Every Application</h2>
+        <p>From single-sided boards to complex HDI and rigid-flex, we manufacture the full range of printed circuit boards.</p>
+      </div>
+
+      <!-- 分类入口 -->
+      <div class="grid cat-grid">
+        {productCategories.map((c) => (
+          <a href="/products" class="card cat-card">
+            <span class="cat-index">0{productCategories.indexOf(c) + 1}</span>
+            <h3>{c.name}</h3>
+            <p>{c.desc}</p>
+          </a>
+        ))}
+      </div>
+
+      <!-- 产品卡片 -->
+      <div class="grid product-grid">
+        {products.slice(0, 6).map((p) => (
+          <ProductCard product={p} />
+        ))}
+      </div>
+      <div style="text-align: center; margin-top: 40px">
+        <a href="/products" class="btn btn-primary">Explore All Products</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 公司优势 ===== -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Why Choose Us</div>
+        <h2>Your Reliable PCB Partner in China</h2>
+        <p>We combine factory-direct pricing, strict quality control and responsive service to make global sourcing simple.</p>
+      </div>
+      <div class="grid adv-grid">
+        {advantages.map((a) => (
+          <div class="card adv-card">
+            <div class="adv-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>{a.title}</h3>
+            <p>{a.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 应用场景 ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Applications</div>
+        <h2>Industries We Serve</h2>
+        <p>Our PCBs power products across a wide range of industries worldwide.</p>
+      </div>
+      <div class="grid app-grid">
+        {applications.map((a) => (
+          <a href="/applications" class="app-item">
+            <span class="app-icon">{a.icon}</span>
+            <div>
+              <h3>{a.title}</h3>
+              <p>{a.desc}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 客户信任 ===== -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Testimonials</div>
+        <h2>Trusted by Buyers Worldwide</h2>
+        <p>Hear what our international customers say about working with us.</p>
+      </div>
+      <div class="grid testi-grid">
+        {testimonials.map((t) => (
+          <div class="card testi-card">
+            <div class="stars">
+              {"★★★★★".slice(0, t.rating)}
+            </div>
+            <p class="testi-text">"{t.text}"</p>
+            <div class="testi-author">
+              <span class="avatar">{t.name.charAt(0)}</span>
+              <div>
+                <strong>{t.name}</strong>
+                <span>{t.company} · {t.country}</span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 合作流程 ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">How It Works</div>
+        <h2>Simple 6-Step Order Process</h2>
+        <p>From inquiry to delivery, we make international ordering smooth and transparent.</p>
+      </div>
+      <div class="grid process-grid">
+        {processSteps.map((s) => (
+          <div class="process-step">
+            <div class="step-num">{s.step}</div>
+            <h3>{s.title}</h3>
+            <p>{s.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 询盘入口 ===== -->
+  <CtaBanner />
+</Layout>
+
+<style>
+  /* ===== Hero ===== */
+  .hero {
+    background: linear-gradient(135deg, #0d1b2e 0%, #0a3d6e 55%, #0a66c2 100%);
+    color: #fff;
+    padding: 90px 0 70px;
+    overflow: hidden;
+  }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 22px;
+  }
+  .hero h1 {
+    color: #fff;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    margin-bottom: 20px;
+  }
+  .hero .highlight {
+    color: var(--accent);
+  }
+  .hero p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1.12rem;
+    max-width: 520px;
+    margin-bottom: 32px;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+  }
+  .hero-trust {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+  .hero-visual {
+    position: relative;
+    height: 340px;
+  }
+  .board {
+    position: absolute;
+    border-radius: 14px;
+  }
+  .board-back {
+    width: 78%;
+    height: 70%;
+    right: 0;
+    top: 6%;
+    background: linear-gradient(135deg, #0e5aa8, #0a4a86);
+    transform: rotate(8deg);
+    opacity: 0.6;
+  }
+  .board-front {
+    width: 72%;
+    height: 82%;
+    left: 4%;
+    top: 9%;
+    background: #0f5a9e;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+    transform: rotate(-5deg);
+    overflow: hidden;
+  }
+  .board-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .chip {
+    position: absolute;
+    background: #0a3a66;
+    border: 1px solid #1d7fce;
+    border-radius: 6px;
+  }
+  .chip1 { width: 70px; height: 70px; top: 24px; left: 26px; }
+  .chip2 { width: 50px; height: 34px; bottom: 30px; left: 60px; }
+  .chip3 { width: 34px; height: 34px; top: 40px; right: 30px; }
+  .trace {
+    position: absolute;
+    background: #ffd54f;
+    border-radius: 3px;
+  }
+  .t1 { width: 2px; height: 120px; top: 100px; left: 120px; transform: rotate(24deg); }
+  .t2 { width: 120px; height: 2px; bottom: 80px; left: 150px; transform: rotate(-12deg); }
+
+  /* ===== 数据条 ===== */
+  .stats {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 44px 0;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    text-align: center;
+  }
+  .stat-value {
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .stat-label {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-top: 6px;
+  }
+
+  /* ===== 分类 ===== */
+  .cat-grid {
+    grid-template-columns: repeat(3, 1fr);
+    margin-bottom: 48px;
+  }
+  .cat-card {
+    position: relative;
+    overflow: hidden;
+  }
+  .cat-index {
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: var(--primary-light);
+    display: block;
+    margin-bottom: 8px;
+  }
+  .cat-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+  }
+  .cat-card p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin: 0;
+  }
+
+  /* ===== 产品 ===== */
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* ===== 优势 ===== */
+  .adv-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .adv-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    margin-bottom: 18px;
+  }
+  .adv-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+  }
+  .adv-card p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin: 0;
+  }
+
+  /* ===== 应用场景 ===== */
+  .app-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .app-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    transition: all 0.2s ease;
+  }
+  .app-item:hover {
+    box-shadow: var(--shadow);
+    border-color: transparent;
+    transform: translateY(-3px);
+  }
+  .app-icon {
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+  .app-item h3 {
+    font-size: 1.02rem;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .app-item p {
+    color: var(--muted);
+    font-size: 0.88rem;
+    margin: 0;
+  }
+
+  /* ===== 客户信任 ===== */
+  .testi-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .stars {
+    color: #f5a623;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .testi-text {
+    color: var(--text);
+    font-size: 0.95rem;
+    margin-bottom: 18px;
+    min-height: 72px;
+  }
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .testi-author strong {
+    display: block;
+    font-size: 0.95rem;
+  }
+  .testi-author span {
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  /* ===== 流程 ===== */
+  .process-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .process-step {
+    text-align: center;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .step-num {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .process-step h3 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+  .process-step p {
+    color: var(--muted);
+    font-size: 0.93rem;
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+    }
+    .hero-visual {
+      height: 260px;
+    }
+    .product-grid,
+    .adv-grid,
+    .testi-grid,
+    .process-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .app-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .product-grid,
+    .adv-grid,
+    .testi-grid,
+    .process-grid,
+    .app-grid,
+    .cat-grid,
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero {
+      padding: 60px 0;
+    }
+  }
+</style>

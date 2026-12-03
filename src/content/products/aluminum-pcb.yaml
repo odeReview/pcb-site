@@ -1,0 +1,46 @@
+slug: aluminum-pcb
+name: Aluminum / Metal Core PCB
+category: Special PCB
+categorySlug: special-pcb
+tag: Hot Sale
+image: /images/products/aluminum-pcb.svg
+short: Metal-core boards with excellent heat dissipation for LED and power electronics.
+summary: Aluminum and metal-core PCBs use a metal substrate to conduct heat away from components quickly. They
+  dramatically improve thermal management for LED lighting, power supplies and automotive electronics, extending
+  component life and reliability.
+features:
+  - "Thermal conductivity: 1.0-4.0 W/mK"
+  - Excellent heat dissipation
+  - Aluminum, copper & iron core
+  - High reliability under load
+  - Custom thermal conductivity
+specs:
+  - key: Core Material
+    value: Aluminum, Copper, Iron
+  - key: Thermal Conductivity
+    value: 1.0 - 4.0 W/mK
+  - key: Layer Count
+    value: 1 - 4 layers
+  - key: Board Thickness
+    value: 0.8 - 3.2 mm
+  - key: Copper Thickness
+    value: 1 - 4 oz
+  - key: Surface Finish
+    value: HASL, ENIG, OSP
+  - key: Dielectric Layer
+    value: Thermal conductive adhesive
+  - key: Application
+    value: LED, Power, Automotive
+applications:
+  - LED Lighting
+  - Power Supplies
+  - Automotive Lighting
+  - Motor Controllers
+  - Solar Inverters
+faq:
+  - q: What thermal conductivity can you provide?
+    a: We offer thermal conductivity from 1.0 to 4.0 W/mK depending on the dielectric material selected.
+  - q: Can you make aluminum PCBs for high-power LEDs?
+    a: Yes. We produce high-power LED boards with excellent heat dissipation, typically 1-4 oz copper on aluminum cores.
+  - q: Are metal-core PCBs suitable for double-sided design?
+    a: We support single and double-sided metal-core boards, as well as up to 4 layers for more complex builds.

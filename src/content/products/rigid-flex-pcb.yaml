@@ -1,0 +1,46 @@
+slug: rigid-flex-pcb
+name: Rigid-Flex PCB
+category: Advanced PCB
+categorySlug: advanced-pcb
+tag: New
+image: /images/products/rigid-flex-pcb.svg
+short: Combination of rigid and flexible substrates for 3D assembly and reduced weight.
+summary: Rigid-flex PCBs combine rigid FR-4 sections with flexible polyimide sections in a single board. This eliminates
+  connectors and cables, reduces assembly space and weight, and improves reliability under vibration — ideal for
+  wearables, aerospace and automotive applications.
+features:
+  - Mixed rigid & flex layers
+  - Bend radius as low as 0.5 mm
+  - Reliable dynamic flexing
+  - UL & RoHS compliant
+  - Connector-free design
+specs:
+  - key: Structure
+    value: Rigid-Flex combined
+  - key: Flex Material
+    value: Polyimide
+  - key: Rigid Material
+    value: FR-4
+  - key: Bend Radius
+    value: ≥ 0.5 mm
+  - key: Layer Count
+    value: 2 - 16 layers
+  - key: Copper Thickness
+    value: 0.5 - 3 oz
+  - key: Surface Finish
+    value: ENIG, Immersion Silver
+  - key: Test
+    value: 100% electrical test, flexing test
+applications:
+  - Wearable Devices
+  - Aerospace & Defense
+  - Automotive Electronics
+  - Medical Devices
+  - Robotics
+faq:
+  - q: What is the minimum bend radius you can achieve?
+    a: We can achieve a bend radius as low as 0.5 mm depending on the material and number of flex layers.
+  - q: Can rigid-flex boards withstand repeated flexing?
+    a: Yes. Our polyimide-based flexible sections are designed for dynamic flexing and pass our flexing reliability test.
+  - q: Do you perform testing on rigid-flex boards?
+    a: Yes, we perform 100% electrical testing plus flexing and thermal cycling tests to ensure long-term reliability.

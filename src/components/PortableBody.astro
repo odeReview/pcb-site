@@ -1,0 +1,29 @@
+---
+// 渲染博客正文（纯 Astro，无需 React）
+// content 是 Keystatic 管理的块数组：{ type: 'p'|'h2'|'quote'|'ul', text, items }
+const { content = [] } = Astro.props;
+
+const rendered = [];
+for (const block of content) {
+  if (!block) continue;
+  if (block.type === 'ul') rendered.push({ type: 'ul', items: block.items || [] });
+  else if (block.type === 'h2') rendered.push({ type: 'h2', text: block.text });
+  else if (block.type === 'quote') rendered.push({ type: 'blockquote', text: block.text });
+  else rendered.push({ type: 'p', text: block.text || '' });
+}
+---
+
+{rendered.map((r) => {
+  if (r.type === 'h2') return <h2>{r.text}</h2>;
+  if (r.type === 'blockquote') return <blockquote>{r.text}</blockquote>;
+  if (r.type === 'ul') {
+    return (
+      <ul>
+        {r.items.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    );
+  }
+  return <p>{r.text}</p>;
+})}

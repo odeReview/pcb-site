@@ -1,0 +1,109 @@
+company:
+  address: Industrial Park, Shenzhen, Guangdong, China
+  email: 1399381234@qq.com
+  founded: 2008
+  legalName: YourCompany Electronics Co., Ltd.
+  logo: /favicon.svg
+  name: YourCompany
+  phone: +86 000 0000 0000
+  shortDesc: A leading printed circuit board manufacturer in China, supplying high-quality PCBs to customers in over 30
+    countries since 2008.
+  slogan: Professional PCB Manufacturer & Exporter
+  website: https://yourcompany.vinlinwu.workers.dev
+  whatsapp: +86 000 0000 0000
+seo:
+  homeDescription: A leading printed circuit board manufacturer in China, supplying high-quality PCBs to customers in over
+    30 countries since 2008.
+  homeTitle: YourCompany | Professional PCB Manufacturer & Exporter
+  keywords: PCB manufacturer, PCB supplier, China PCB, printed circuit board, custom PCB, PCB fabrication
+stats:
+  - label: Countries Served
+    value: 30+
+  - label: Years of Experience
+    value: "18"
+  - label: Global Customers
+    value: 500+
+  - label: SQM Monthly Capacity
+    value: 200,000
+certifications:
+  - ISO 9001
+  - ISO 14001
+  - IATF 16949
+  - UL Certified
+  - RoHS Compliant
+  - REACH Compliant
+capabilities:
+  - key: Layer count
+    value: 1 - 24 layers
+  - key: Min line width / spacing
+    value: 3 / 3 mil (0.075 mm)
+  - key: Min hole size
+    value: 0.10 mm
+  - key: Max board size
+    value: 600 x 900 mm
+  - key: Copper thickness
+    value: 0.5 - 6 oz
+  - key: Surface finish
+    value: HASL, ENIG, OSP, Immersion Silver/Tin
+  - key: Board thickness
+    value: 0.2 - 6.0 mm
+  - key: Soldermask colors
+    value: Green, Blue, Black, Red, White
+advantages:
+  - desc: No middlemen. You buy directly from our own manufacturing base in China.
+    title: Factory Direct Pricing
+  - desc: ISO 9001, ISO 14001, IATF 16949 and UL certified quality system.
+    title: ISO & UL Certified
+  - desc: Prototype in 24 hours, mass production with 98% on-time delivery.
+    title: Fast Turnaround
+  - desc: Free DFM check and engineering support from our experienced team.
+    title: Full Technical Support
+  - desc: Low minimum order quantity to help you test the market risk-free.
+    title: Flexible MOQ
+  - desc: DHL, FedEx, UPS and air / sea freight to over 30 countries worldwide.
+    title: Global Shipping
+processSteps:
+  - desc: Share your Gerber files or requirements.
+    step: "01"
+    title: Send Inquiry
+  - desc: Receive a detailed quotation within 12 hours.
+    step: "02"
+    title: Get Quote
+  - desc: Free design-for-manufacture engineering review.
+    step: "03"
+    title: DFM Check
+  - desc: Manufacturing with strict QC at every stage.
+    step: "04"
+    title: Production
+  - desc: AOI, electrical test and final inspection.
+    step: "05"
+    title: Quality Control
+  - desc: Fast, trackable shipping to your door.
+    step: "06"
+    title: Delivery
+qualityControl:
+  - desc: Every batch of copper foil, prepreg and laminates is inspected against strict standards before production.
+    title: Incoming Material Inspection
+  - desc: Automated Optical Inspection (AOI) and operator checks at every critical process step.
+    title: In-Process Quality Control
+  - desc: 100% electrical test (flying probe or fixture) to guarantee circuit continuity and isolation.
+    title: Electrical Testing
+  - desc: Visual, dimensional and micro-section inspection per IPC-A-600 standards before packing.
+    title: Final Inspection
+  - desc: Every lot is traceable from raw material to shipment for complete accountability.
+    title: Traceability System
+  - desc: Thermal shock, solderability and peel strength tests on representative samples.
+    title: Reliability Testing
+serviceProcess:
+  - desc: Understand your requirements and recommend the best solution.
+    title: Consultation
+  - desc: Transparent pricing within 12 hours, no hidden costs.
+    title: Quotation
+  - desc: Free DFM review and design optimization.
+    title: Engineering
+  - desc: Fast, reliable manufacturing with strict QC.
+    title: Production
+  - desc: Flexible logistics with full tracking.
+    title: Shipping
+  - desc: Responsive support and warranty for every order.
+    title: After-Sales

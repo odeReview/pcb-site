@@ -1,0 +1,47 @@
+slug: high-frequency-pcb
+name: High-Frequency PCB
+category: Advanced PCB
+categorySlug: advanced-pcb
+tag: ""
+image: /images/products/high-frequency-pcb.svg
+short: PTFE / Rogers-based boards for RF, microwave and high-speed signal applications.
+summary: High-frequency PCBs use specialty laminates such as PTFE and Rogers materials with low dielectric constant and
+  low loss. They deliver stable signal transmission at high frequencies, making them essential for RF, microwave, radar
+  and high-speed digital applications.
+features:
+  - PTFE / Rogers laminates
+  - Low dielectric constant & loss
+  - Up to 40 GHz+ capability
+  - Tight impedance tolerance
+  - Gold finishing for RF
+specs:
+  - key: Material
+    value: PTFE, Rogers, Taconic
+  - key: Frequency Range
+    value: Up to 40 GHz+
+  - key: Dielectric Constant
+    value: 2.2 - 3.5
+  - key: Layer Count
+    value: 1 - 12 layers
+  - key: Copper Thickness
+    value: 0.5 - 3 oz
+  - key: Surface Finish
+    value: ENIG, Immersion Gold, ENEPIG
+  - key: Impedance Tolerance
+    value: ±5%
+  - key: Board Thickness
+    value: 0.4 - 3.2 mm
+applications:
+  - Telecommunications Base Stations
+  - Radar Systems
+  - Satellite Communications
+  - High-Speed Computing
+  - Automotive Radar
+faq:
+  - q: What materials do you use for high-frequency PCBs?
+    a: We work with PTFE (Teflon), Rogers (4003C, 4350B, 5880), and Taconic laminates depending on your frequency and cost
+      requirements.
+  - q: What is the maximum frequency you can support?
+    a: With the right laminate and finish, we support applications up to 40 GHz and above.
+  - q: Can you match the dielectric constant of my existing design?
+    a: Yes. We can select laminates with a DK that matches your design target and provide material recommendations.

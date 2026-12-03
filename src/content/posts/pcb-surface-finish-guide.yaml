@@ -1,0 +1,57 @@
+slug: pcb-surface-finish-guide
+title: "PCB Surface Finish Guide: HASL vs ENIG vs OSP"
+category: Industry Knowledge
+author: YourCompany Team
+date: 2026-09-15
+readTime: 7 min read
+excerpt: The surface finish protects the copper and ensures solderability. Compare the most common finishes to choose
+  the best one for your product.
+image: /images/blog/surface-finish.svg
+content:
+  - type: p
+    text: The surface finish is the coating applied to the exposed copper pads on a PCB. It protects the copper from
+      oxidation and ensures good solderability during assembly. Choosing the right finish depends on your application,
+      cost and reliability requirements.
+  - type: h2
+    text: HASL (Hot Air Solder Leveling)
+  - type: p
+    text: HASL is the most economical and widely used finish. The board is dipped in molten solder and leveled with hot air.
+      It provides excellent solderability and a long shelf life, making it ideal for general-purpose and cost-sensitive
+      applications.
+  - type: ul
+    items:
+      - Low cost
+      - Excellent solderability
+      - Good for through-hole and SMT
+      - Not ideal for fine-pitch pads
+  - type: h2
+    text: ENIG (Electroless Nickel Immersion Gold)
+  - type: p
+    text: ENIG uses a layer of nickel under a thin layer of gold. It offers a flat, uniform surface, excellent oxidation
+      resistance and superior wire bonding performance. ENIG is preferred for high-reliability, fine-pitch and BGA
+      applications.
+  - type: ul
+    items:
+      - Flat and uniform surface
+      - Excellent oxidation resistance
+      - Good for BGA and fine-pitch
+      - Higher cost than HASL
+  - type: h2
+    text: OSP (Organic Solderability Preservative)
+  - type: p
+    text: OSP applies a thin organic coating that protects copper until soldering. It is environmentally friendly and low
+      cost, but has a shorter shelf life and must be assembled within a limited time window.
+  - type: ul
+    items:
+      - Environmentally friendly
+      - Low cost
+      - Flat surface for SMT
+      - Shorter shelf life
+  - type: h2
+    text: How to Choose
+  - type: p
+    text: For most cost-sensitive consumer and industrial products, HASL is a reliable and economical choice. For
+      high-reliability, fine-pitch or BGA designs, ENIG is recommended. OSP is a good eco-friendly option when the
+      assembly timeline is well managed.
+  - type: quote
+    text: When in doubt, our engineers can recommend the best finish for your specific design, application and budget.

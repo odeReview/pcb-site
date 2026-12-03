@@ -1,0 +1,37 @@
+items:
+  - slug: consumer-electronics
+    title: Consumer Electronics
+    desc: High-density boards for smartphones, tablets, wearables and smart home
+      devices.
+    icon: 📱
+  - slug: industrial-control
+    title: Industrial Control
+    desc: Reliable multilayer boards for PLCs, drives, automation and industrial IoT.
+    icon: ⚙️
+  - slug: automotive
+    title: Automotive
+    desc: AEC-qualified PCBs for engine control, ADAS, infotainment and EV power
+      systems.
+    icon: 🚗
+  - slug: medical-devices
+    title: Medical Devices
+    desc: Precision boards for diagnostics, patient monitoring and medical imaging.
+    icon: 🏥
+  - slug: led-lighting
+    title: LED Lighting
+    desc: Aluminum-core boards for high-power LED lighting with superior heat
+      dissipation.
+    icon: 💡
+  - slug: telecommunications
+    title: Telecommunications
+    desc: High-frequency boards for base stations, routers and 5G infrastructure.
+    icon: 📡
+  - slug: aerospace-defense
+    title: Aerospace & Defense
+    desc: High-reliability rigid-flex and HDI boards for avionics and defense
+      systems.
+    icon: ✈️
+  - slug: power-energy
+    title: Power & Energy
+    desc: Heavy-copper boards for inverters, chargers and renewable energy systems.
+    icon: 🔋

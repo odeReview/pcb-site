@@ -1,0 +1,47 @@
+slug: single-sided-pcb
+name: Single-Sided PCB
+category: Standard PCB
+categorySlug: standard-pcb
+tag: ""
+image: /images/products/single-sided-pcb.svg
+short: Cost-effective single-layer boards for simple circuits and high-volume products.
+summary: Single-sided PCBs have copper on one side only, making them the most economical choice for simple circuits.
+  They are ideal for high-volume consumer products, power supplies and basic electronic assemblies where performance
+  requirements are modest.
+features:
+  - "Layer count: 1 layer"
+  - Low unit cost
+  - Fast mass production
+  - Custom dimensions available
+  - FR-1 / CEM-1 / FR-4 options
+specs:
+  - key: Layer Count
+    value: 1 layer
+  - key: Material
+    value: FR-1, CEM-1, FR-4
+  - key: Copper Thickness
+    value: 1 - 2 oz
+  - key: Min Line Width / Spacing
+    value: 6 / 6 mil
+  - key: Min Hole Size
+    value: 0.30 mm
+  - key: Board Thickness
+    value: 0.8 - 3.2 mm
+  - key: Surface Finish
+    value: HASL, OSP
+  - key: Max Board Size
+    value: 600 x 900 mm
+applications:
+  - Consumer Electronics
+  - Power Supplies
+  - Home Appliances
+  - LED Lighting
+  - Toys & Simple Devices
+faq:
+  - q: What is the minimum order quantity for single-sided PCBs?
+    a: Single-sided boards are typically ordered in higher volumes for cost efficiency, but we can accommodate prototype
+      quantities on request.
+  - q: Which material is best for single-sided PCBs?
+    a: FR-1 and CEM-1 are cost-effective for simple circuits, while FR-4 offers better thermal and mechanical performance.
+  - q: Can you provide single-sided boards with custom dimensions?
+    a: Yes, we support custom panel sizes up to 600 x 900 mm and can add V-score or routing as needed.

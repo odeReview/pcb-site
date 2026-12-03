@@ -1,0 +1,82 @@
+---
+// ============================================================
+// 产品卡片组件：首页、产品列表、分类页复用
+// ============================================================
+const { product } = Astro.props;
+---
+
+<a href={`/products/${product.slug}/`} class="card product-card">
+  <div class="product-img">
+    <img src={product.image} alt={product.name} loading="lazy" width="300" height="200" transition:name={`pimg-${product.slug}`} />
+    {product.tag && <span class={`tag ${product.tag === "Hot Sale" ? "tag-hot" : "tag-new"}`}>{product.tag}</span>}
+  </div>
+  <div class="product-body">
+    <span class="product-cat">{product.category}</span>
+    <h3 transition:name={`ptitle-${product.slug}`}>{product.name}</h3>
+    <p class="desc">{product.short}</p>
+    <span class="card-link">View Details →</span>
+  </div>
+</a>
+
+<style>
+  .product-card {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+    text-align: left;
+  }
+  .product-img {
+    position: relative;
+    background: var(--bg-alt);
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+  }
+  .product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  .product-card:hover .product-img img {
+    transform: scale(1.05);
+  }
+  .product-img .tag {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+  }
+  .product-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .product-cat {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+  }
+  h3 {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+  .desc {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 18px;
+  }
+  .card-link {
+    margin-top: auto;
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .card-link:hover {
+    color: var(--primary-dark);
+  }
+</style>

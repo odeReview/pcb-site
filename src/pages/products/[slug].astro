@@ -1,0 +1,438 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { company } from "../../data/site.js";
+import { getSanityProducts, getSanityProduct, getApplications, getFaqs } from "../../lib/content.js";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import InquiryForm from "../../components/InquiryForm.astro";
+import CtaBanner from "../../components/CtaBanner.astro";
+
+export async function getStaticPaths() {
+  const all = await getSanityProducts();
+  return all.map((p) => ({ params: { slug: p.slug } }));
+}
+
+const { slug } = Astro.params;
+const product = await getSanityProduct(slug);
+const products = await getSanityProducts();
+const applications = await getApplications();
+const allFaqs = (await getFaqs()).flatMap((g) => g.items);
+const related = products.filter((p) => p.categorySlug === product.categorySlug && p.slug !== product.slug);
+const productFaq = product.faq;
+const generalFaq = allFaqs.slice(0, 3);
+
+// Product 结构化数据
+const productSchema = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: product.name,
+  image: new URL(product.image, Astro.site),
+  description: product.short,
+  category: product.category,
+  brand: { "@type": "Brand", name: company.name },
+  offers: {
+    "@type": "Offer",
+    availability: "https://schema.org/InStock",
+    priceCurrency: "USD",
+    price: "0",
+    url: new URL(Astro.url.pathname, Astro.site),
+  },
+};
+---
+
+<Layout
+  title={`${product.name} - ${company.name}`}
+  description={`${product.short} Core specs and applications. Request a free quotation today.`}
+  keywords={`${product.name}, ${product.category}, PCB manufacturer, custom PCB, PCB supplier`}
+  ogType="product"
+  image={product.image}
+  schema={productSchema}
+>
+  <section class="page-hero">
+    <div class="container">
+      <h1 transition:name={`ptitle-${product.slug}`}>{product.name}</h1>
+      <p>{product.summary}</p>
+    </div>
+  </section>
+
+  <Breadcrumb
+    items={[
+      { label: "Home", href: "/" },
+      { label: "Products", href: "/products" },
+      { label: product.name },
+    ]}
+  />
+
+  <!-- 产品主图 + 概览 -->
+  <section class="section">
+    <div class="container pd-hero">
+      <div class="pd-img">
+        <img src={product.image} alt={product.name} width="600" height="400" transition:name={`pimg-${product.slug}`} />
+      </div>
+      <div class="pd-info">
+        {product.tag && <span class={`tag ${product.tag === "Hot Sale" ? "tag-hot" : "tag-new"}`}>{product.tag}</span>}
+        <span class="pd-cat">{product.category}</span>
+        <h2>{product.name}</h2>
+        <p>{product.summary}</p>
+        <ul class="pd-features">
+          {product.features.map((f) => (
+            <li>{f}</li>
+          ))}
+        </ul>
+        <div class="pd-actions">
+          <a href="/contact" class="btn btn-accent">Get a Quote</a>
+          <a href="/faq" class="btn btn-ghost-dark">View FAQ</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心参数 -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Specifications</div>
+        <h2>Core Parameters</h2>
+      </div>
+      <div class="cap-table">
+        {product.specs.map((s) => (
+          <div class="cap-row">
+            <div class="cap-key">{s.key}</div>
+            <div class="cap-value">{s.value}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 应用场景 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Applications</div>
+        <h2>Where This Product Is Used</h2>
+      </div>
+      <div class="grid app-grid">
+        {product.applications.map((app) => {
+          const match = applications.find((a) => a.title === app);
+          return (
+            <div class="app-item">
+              <span class="app-icon">{match ? match.icon : "🔹"}</span>
+              <h3>{app}</h3>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">FAQ</div>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+        {productFaq.map((f, i) => (
+          <div class="faq-item" data-open={i === 0 ? "true" : "false"}>
+            <button class="faq-q" id={`pfq-${i}`} aria-expanded={i === 0 ? "true" : "false"} aria-controls={`pfa-${i}`}>
+              {f.q}
+            </button>
+            <div class="faq-a" id={`pfa-${i}`} role="region" aria-labelledby={`pfq-${i}`}>
+              <div class="faq-a-inner">
+                <p>{f.a}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+        {generalFaq.map((f, idx) => (
+          <div class="faq-item" data-open="false">
+            <button class="faq-q" id={`gfq-${idx}`} aria-expanded="false" aria-controls={`gfa-${idx}`}>
+              {f.q}
+            </button>
+            <div class="faq-a" id={`gfa-${idx}`} role="region" aria-labelledby={`gfq-${idx}`}>
+              <div class="faq-a-inner">
+                <p>{f.a}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 询盘表单 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Request a Quote</div>
+        <h2>Inquire About {product.name}</h2>
+        <p>Fill in your requirements and our team will reply within 12 hours.</p>
+      </div>
+      <div class="form-wrap">
+        <InquiryForm subject={`${product.name} Quotation Request`} buttonText="Send Inquiry" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 相关产品 -->
+  {related.length > 0 && (
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Related</div>
+          <h2>Related Products</h2>
+        </div>
+        <div class="grid product-grid">
+          {related.map((p) => (
+            <ProductCard product={p} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <CtaBanner title="Need Help Choosing?" subtitle="Our engineers will recommend the best PCB for your application and budget." buttonText="Contact Our Team" />
+</Layout>
+
+<style>
+  .pd-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .pd-img {
+    background: var(--bg-alt);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .pd-img img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .pd-cat {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 10px 0 8px;
+  }
+  .pd-info h2 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    margin-bottom: 14px;
+  }
+  .pd-info > p {
+    color: var(--muted);
+    margin-bottom: 20px;
+    font-size: 1.02rem;
+  }
+  .pd-features {
+    list-style: none;
+    margin: 0 0 26px;
+    padding: 0;
+  }
+  .pd-features li {
+    font-size: 0.95rem;
+    color: var(--text);
+    padding: 7px 0 7px 28px;
+    position: relative;
+  }
+  .pd-features li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .pd-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn-ghost-dark {
+    display: inline-flex;
+    align-items: center;
+    padding: 13px 28px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 1rem;
+    border: 2px solid var(--border);
+    color: var(--text);
+  }
+  .btn-ghost-dark:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .cap-table {
+    max-width: 820px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .cap-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 26px;
+    border-bottom: 1px solid var(--border);
+    gap: 20px;
+  }
+  .cap-row:last-child {
+    border-bottom: none;
+  }
+  .cap-row:nth-child(even) {
+    background: var(--bg-alt);
+  }
+  .cap-key {
+    font-weight: 600;
+    color: var(--text);
+  }
+  .cap-value {
+    color: var(--primary);
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .app-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .app-item {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+  }
+  .app-icon {
+    font-size: 1.5rem;
+  }
+  .app-item h3 {
+    font-size: 1.02rem;
+  }
+
+  .faq-list {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .faq-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    overflow: hidden;
+  }
+  .faq-q {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    font-size: 1.02rem;
+    color: var(--text);
+    position: relative;
+    padding: 0 30px 0 0;
+  }
+  .faq-q::after {
+    content: "+";
+    position: absolute;
+    right: 0;
+    top: 0;
+    font-size: 1.4rem;
+    color: var(--primary);
+    font-weight: 400;
+    transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .faq-item[data-open="true"] .faq-q::after {
+    content: "−";
+    transform: rotate(0deg);
+  }
+  .faq-a {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .faq-item[data-open="true"] .faq-a {
+    grid-template-rows: 1fr;
+  }
+  .faq-a-inner {
+    overflow: hidden;
+    min-height: 0;
+  }
+  .faq-a-inner p {
+    color: var(--muted);
+    margin-top: 12px;
+    font-size: 0.95rem;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.25s ease 0.15s, transform 0.25s ease 0.15s;
+  }
+  .faq-item[data-open="true"] .faq-a-inner p {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .faq-item[data-open="true"] {
+    border-color: var(--primary-light);
+  }
+
+  .form-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px;
+    box-shadow: var(--shadow);
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (max-width: 820px) {
+    .pd-hero {
+      grid-template-columns: 1fr;
+    }
+    .app-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .product-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .form-wrap {
+      padding: 28px;
+    }
+  }
+  @media (max-width: 560px) {
+    .app-grid,
+    .product-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  // FAQ 手风琴：点击切换展开/收起（连续动画）
+  document.querySelectorAll(".faq-item").forEach((item) => {
+    const btn = item.querySelector(".faq-q");
+    btn?.addEventListener("click", () => {
+      const isOpen = item.dataset.open === "true";
+      item.dataset.open = isOpen ? "false" : "true";
+      btn.setAttribute("aria-expanded", isOpen ? "false" : "true");
+    });
+  });
+</script>

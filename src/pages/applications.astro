@@ -1,0 +1,97 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { company } from "../data/site.js";
+import { getSanityProducts, getApplications } from "../lib/content.js";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import ProductCard from "../components/ProductCard.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+
+const products = await getSanityProducts();
+const applications = await getApplications();
+---
+
+<Layout
+  title={`Applications - ${company.name}`}
+  description="PCB applications across consumer electronics, industrial control, automotive, medical devices, LED lighting, telecommunications, aerospace and power."
+  keywords="PCB applications, PCB industries, PCB for electronics, PCB for LED, PCB for automotive"
+>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Applications</h1>
+      <p>Our PCBs power products across a wide range of industries worldwide. Explore the sectors we serve.</p>
+    </div>
+  </section>
+
+  <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Applications" }]} />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid app-grid">
+        {applications.map((a) => (
+          <div class="card app-card">
+            <span class="app-icon">{a.icon}</span>
+            <h2>{a.title}</h2>
+            <p>{a.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Featured Products</div>
+        <h2>Popular PCBs for Your Industry</h2>
+      </div>
+      <div class="grid product-grid">
+        {products.slice(0, 6).map((p) => (
+          <ProductCard product={p} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner title="Need a PCB for Your Application?" subtitle="Tell us about your product and we'll recommend the right PCB solution." buttonText="Discuss Your Project" />
+</Layout>
+
+<style>
+  .app-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .app-card {
+    text-align: center;
+    padding: 30px 24px;
+  }
+  .app-icon {
+    font-size: 2.4rem;
+    display: block;
+    margin-bottom: 14px;
+  }
+  .app-card h2 {
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+  }
+  .app-card p {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin: 0;
+  }
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  @media (max-width: 900px) {
+    .app-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .product-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .app-grid,
+    .product-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

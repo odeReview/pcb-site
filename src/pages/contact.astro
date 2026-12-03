@@ -1,0 +1,240 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { company } from "../data/site.js";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import InquiryForm from "../components/InquiryForm.astro";
+import { getApplications } from "../lib/content.js";
+
+const applications = await getApplications();
+---
+
+<Layout
+  title={`Contact Us - ${company.name}`}
+  description="Contact our PCB sales team for a free quotation. We reply within 12 hours. Email, phone, WhatsApp and factory address."
+  keywords="contact PCB manufacturer, PCB quotation, PCB inquiry, PCB factory contact"
+>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Contact Us</h1>
+      <p>Have a project in mind? Send us your requirements and we'll get back to you within 12 hours.</p>
+    </div>
+  </section>
+
+  <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Contact" }]} />
+
+  <section class="section">
+    <div class="container contact-grid">
+      <!-- 联系信息 -->
+      <div class="contact-info">
+        <h2>Get In Touch</h2>
+        <p class="lead">Whether you need a quick quotation or have a technical question, our team is here to help.</p>
+
+        <div class="info-list">
+          <div class="info-item">
+            <div class="info-icon">✉</div>
+            <div>
+              <div class="info-label">Email</div>
+              <a href={`mailto:${company.email}`}>{company.email}</a>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">☎</div>
+            <div>
+              <div class="info-label">Phone / WhatsApp</div>
+              <a href={`tel:${company.phone.replace(/\s/g, "")}`}>{company.phone}</a>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">◎</div>
+            <div>
+              <div class="info-label">Address</div>
+              <span>{company.address}</span>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">⏱</div>
+            <div>
+              <div class="info-label">Working Hours</div>
+              <span>Mon - Sat, 9:00 - 18:00 (GMT+8)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-contact">
+          <h3>What to Include in Your Inquiry</h3>
+          <ul>
+            <li>Gerber files or board design</li>
+            <li>Layer count and board size</li>
+            <li>Quantity and surface finish</li>
+            <li>Any special requirements</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 询盘表单 -->
+      <div class="form-wrap">
+        <h2>Request a Free Quote</h2>
+        <InquiryForm />
+      </div>
+    </div>
+  </section>
+
+  <!-- 行动引导 -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Why Contact Us</div>
+        <h2>Let's Build Something Together</h2>
+        <p>Responsive support, fast quotes and expert advice — no matter where you are in the world.</p>
+      </div>
+      <div class="grid trust-grid">
+        <div class="trust-item">
+          <span class="trust-icon">⚡</span>
+          <h3>12-Hour Quote</h3>
+          <p>Detailed quotations delivered within 12 hours on business days.</p>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">🎯</span>
+          <h3>Free DFM Review</h3>
+          <p>Free design-for-manufacture review with every quotation.</p>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">🌍</span>
+          <h3>Global Shipping</h3>
+          <p>Express and freight shipping to over 30 countries worldwide.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 48px;
+  }
+  .contact-info h2,
+  .form-wrap h2 {
+    font-size: 1.8rem;
+    margin-bottom: 14px;
+  }
+  .lead {
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+
+  .info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .info-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .info-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .info-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .info-item a,
+  .info-item span {
+    color: var(--text);
+    font-weight: 600;
+    font-size: 1.02rem;
+  }
+  .info-item a:hover {
+    color: var(--primary);
+  }
+
+  .quick-contact {
+    margin-top: 32px;
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+  }
+  .quick-contact h3 {
+    font-size: 1.02rem;
+    margin-bottom: 12px;
+  }
+  .quick-contact ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .quick-contact li {
+    font-size: 0.92rem;
+    color: var(--muted);
+    padding: 4px 0 4px 24px;
+    position: relative;
+  }
+  .quick-contact li::before {
+    content: "•";
+    color: var(--primary);
+    position: absolute;
+    left: 4px;
+    font-weight: 700;
+  }
+
+  .form-wrap {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px;
+    box-shadow: var(--shadow);
+  }
+
+  .trust-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .trust-item {
+    text-align: center;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 30px 24px;
+  }
+  .trust-icon {
+    font-size: 2.2rem;
+    display: block;
+    margin-bottom: 12px;
+  }
+  .trust-item h3 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+  .trust-item p {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin: 0;
+  }
+
+  @media (max-width: 820px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+    .form-wrap {
+      padding: 28px;
+    }
+    .trust-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

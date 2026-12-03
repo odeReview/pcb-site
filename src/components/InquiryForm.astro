@@ -1,0 +1,167 @@
+---
+// ============================================================
+// 询盘表单组件：联系页、产品详情页复用
+// 用法：<InquiryForm subject="PCB Quotation Request" buttonText="Send Inquiry" />
+// ============================================================
+import { company } from "../data/site.js";
+
+const { subject = "PCB Quotation Request", buttonText = "Send Inquiry" } = Astro.props;
+---
+
+<form id="inquiryForm" class="quote-form" data-subject={subject}>
+  <div class="form-row">
+    <div class="form-group">
+      <label for="name">Your Name *</label>
+      <input type="text" id="name" name="name" required placeholder="John Smith" />
+    </div>
+    <div class="form-group">
+      <label for="company">Company</label>
+      <input type="text" id="company" name="company" placeholder="Your company" />
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="form-group">
+      <label for="email">Email *</label>
+      <input type="email" id="email" name="email" required placeholder="you@company.com" />
+    </div>
+    <div class="form-group">
+      <label for="country">Country</label>
+      <input type="text" id="country" name="country" placeholder="United States" />
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="form-group">
+      <label for="qty">Estimated Quantity</label>
+      <input type="text" id="qty" name="qty" placeholder="e.g. 500 pieces" />
+    </div>
+    <div class="form-group">
+      <label for="product">Product Interest</label>
+      <input type="text" id="product" name="product" placeholder="e.g. Multilayer PCB" />
+    </div>
+  </div>
+  <div class="form-group">
+    <label for="message">Project Details *</label>
+    <textarea id="message" name="message" rows="5" required placeholder="Please describe your PCB requirements: layer count, board size, quantity, surface finish, etc."></textarea>
+  </div>
+  <button type="submit" class="btn btn-primary submit-btn">{buttonText}</button>
+  <p class="form-note">We usually reply within 12 hours on business days.</p>
+</form>
+
+<script define:vars={{ companyEmail: company.email }}>
+  const form = document.getElementById("inquiryForm");
+
+  function showMsg(text, isError = false) {
+    let msg = form.querySelector(".form-result");
+    if (!msg) {
+      msg = document.createElement("p");
+      msg.className = "form-result";
+      form.appendChild(msg);
+    }
+    msg.textContent = text;
+    msg.style.color = isError ? "#d63a1e" : "var(--accent-dark)";
+  }
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const name = data.get("name");
+    const subject = form.dataset.subject || "PCB Quotation Request";
+    const btn = form.querySelector(".submit-btn");
+    const btnText = btn?.textContent;
+
+    // 组装提交数据（qty 映射为 quantity，附带 subject）
+    const payload = new FormData();
+    payload.append("name", name);
+    payload.append("email", data.get("email") || "");
+    payload.append("company", data.get("company") || "");
+    payload.append("country", data.get("country") || "");
+    payload.append("quantity", data.get("qty") || "");
+    payload.append("product", data.get("product") || "");
+    payload.append("message", data.get("message") || "");
+    payload.append("subject", subject);
+
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+    }
+    showMsg("Sending your inquiry...");
+
+    try {
+      const res = await fetch("/api/inquiry", {
+        method: "POST",
+        body: payload,
+      });
+      const json = await res.json();
+      if (json.success) {
+        form.reset();
+        showMsg("✅ Thank you! Your inquiry has been sent. We will reply within 12 hours.");
+      } else {
+        showMsg("❌ Something went wrong: " + (json.message || "Please try again."), true);
+      }
+    } catch (err) {
+      showMsg(`❌ Network error. Please email us directly at ${companyEmail}.`, true);
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = btnText;
+      }
+    }
+  });
+</script>
+
+<style>
+  .quote-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  label {
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  input,
+  textarea {
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text);
+    transition: border-color 0.2s;
+  }
+  input:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+  .submit-btn {
+    width: 100%;
+    margin-top: 4px;
+  }
+  .form-note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+  .form-result {
+    text-align: center;
+    font-weight: 600;
+    margin-top: 8px;
+  }
+  @media (max-width: 560px) {
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

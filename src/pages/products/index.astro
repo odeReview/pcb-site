@@ -1,0 +1,141 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { company } from "../../data/site.js";
+import { productCategories as defaultCategories } from "../../data/categories.js";
+import { getSanityProducts, getCategories } from "../../lib/content.js";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import CtaBanner from "../../components/CtaBanner.astro";
+
+const products = await getSanityProducts();
+const sanityCats = await getCategories();
+const productCategories = sanityCats.length ? sanityCats : defaultCategories;
+---
+
+<Layout
+  title={`PCB Products - ${company.name}`}
+  description="Browse our full range of PCB products: multilayer, HDI, rigid-flex, high-frequency, aluminum, heavy-copper, double-sided and single-sided PCBs."
+  keywords="PCB products, multilayer PCB, HDI PCB, rigid flex PCB, aluminum PCB, PCB types, printed circuit board"
+>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Our Products</h1>
+      <p>Complete range of printed circuit boards for industrial, consumer, automotive, medical and LED applications.</p>
+    </div>
+  </section>
+
+  <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Products" }]} />
+
+  <!-- 产品分类概览 -->
+  <section class="section">
+    <div class="container">
+      <div class="grid cat-grid">
+        {productCategories.map((c, i) => (
+          <a href={`/products#${c.slug}`} class="card cat-card">
+            <span class="cat-index">0{i + 1}</span>
+            <h3>{c.name}</h3>
+            <p>{c.desc}</p>
+            <span class="cat-count">{products.filter((p) => p.categorySlug === c.slug).length} products</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 全部分类展示 -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Full Product Range</div>
+        <h2>Browse by Category</h2>
+      </div>
+
+      {productCategories.map((c) => {
+        const items = products.filter((p) => p.categorySlug === c.slug);
+        return (
+          <div class="cat-block" id={c.slug}>
+            <div class="cat-head">
+              <h3>{c.name}</h3>
+              <a href="/contact" class="cat-inquire">Inquire about this category →</a>
+            </div>
+            <div class="grid product-grid">
+              {items.map((p) => (
+                <ProductCard product={p} />
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+
+  <CtaBanner title="Need a Custom PCB Solution?" subtitle="We manufacture PCBs based on your design. Send us your Gerber files for a free DFM review." buttonText="Talk to Our Engineers" />
+</Layout>
+
+<style>
+  .cat-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .cat-card {
+    position: relative;
+    overflow: hidden;
+  }
+  .cat-index {
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: var(--primary-light);
+    display: block;
+    margin-bottom: 8px;
+  }
+  .cat-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+  }
+  .cat-card p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+  }
+  .cat-count {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+  }
+
+  .cat-block {
+    margin-bottom: 64px;
+  }
+  .cat-block:last-child {
+    margin-bottom: 0;
+  }
+  .cat-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .cat-head h3 {
+    font-size: 1.6rem;
+  }
+  .cat-inquire {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (max-width: 900px) {
+    .product-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .product-grid,
+    .cat-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

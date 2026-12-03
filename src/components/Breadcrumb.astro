@@ -1,0 +1,59 @@
+---
+// ============================================================
+// 面包屑导航组件
+// 用法：<Breadcrumb items={[{label:"Home",href:"/"},{label:"Products",href:"/products"}]} />
+// ============================================================
+const { items = [] } = Astro.props;
+---
+
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <div class="container">
+    <ol>
+      {items.map((item, i) => (
+        <li>
+          {item.href && i < items.length - 1 ? (
+            <a href={item.href}>{item.label}</a>
+          ) : (
+            <span class="current">{item.label}</span>
+          )}
+          {i < items.length - 1 && <span class="sep">/</span>}
+        </li>
+      ))}
+    </ol>
+  </div>
+</nav>
+
+<style>
+  .breadcrumb {
+    background: var(--bg-alt);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+    font-size: 0.9rem;
+  }
+  ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  a {
+    color: var(--muted);
+    font-weight: 500;
+  }
+  a:hover {
+    color: var(--primary);
+  }
+  .current {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .sep {
+    color: var(--border);
+  }
+</style>
