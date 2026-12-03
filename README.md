@@ -74,6 +74,8 @@ npx wrangler deploy --config dist/server/wrangler.json
 
 **已上线：** `https://yourcompany-keystatic.vinlinwu.workers.dev`
 - 后台：`/keystatic` → **Log in with GitHub** → 改内容 → Save 自动提交 GitHub → CI 自动构建部署 → 自动上线
+- GitHub OAuth App 回调地址：`https://yourcompany-keystatic.vinlinwu.workers.dev/api/keystatic/github/oauth/callback`（注意含 `/oauth/`）
+- ⚠️ **OAuth scope 补丁**：`scripts/patch-oauth-scope.mjs` 在 `npm run build` 后给 Keystatic 授权注入 `scope=public_repo`。原因：Keystatic 的 authorize 不请求 scope，导致令牌 scope 为空、保存内容报 `createCommitOnBranch` 错。**升级 Keystatic 后若产物格式变化需检查此脚本。**
 - 部署工作流：`.github/workflows/deploy.yml`（push 到 main → build → `wrangler deploy`）
 - Cloudflare Worker secrets（OAuth 用）：`KEYSTATIC_GITHUB_CLIENT_ID` / `KEYSTATIC_GITHUB_CLIENT_SECRET` / `KEYSTATIC_SECRET`
 - GitHub repo secrets：`CF_API_TOKEN` / `CF_ACCOUNT_ID`
