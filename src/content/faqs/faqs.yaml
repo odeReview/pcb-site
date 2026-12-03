@@ -2,77 +2,106 @@ groups:
   - category: Pricing & Quotation
     items:
       - q: How do I get a quotation?
-        a: Simply send us your Gerber files or your PCB requirements through the inquiry
-          form on our contact page. We will respond with a detailed quotation
-          within 12 hours on business days.
+        a: >-
+          Simply send us your Gerber files or your PCB requirements through the
+          inquiry form on our contact page. We will respond with a detailed
+          quotation within 12 hours on business days.
       - q: What information do you need for a quote?
-        a: We need your Gerber files (or a clear description), board size, layer count,
-          quantity, surface finish and any special requirements. The more detail
-          you provide, the faster and more accurate your quote will be.
+        a: >-
+          We need your Gerber files (or a clear description), board size, layer
+          count, quantity, surface finish and any special requirements. The more
+          detail you provide, the faster and more accurate your quote will be.
       - q: Do you charge for a quote?
-        a: No. Quotations are completely free and there is no obligation. We also
+        a: >-
+          No. Quotations are completely free and there is no obligation. We also
           provide a free design-for-manufacture (DFM) review with every quote.
       - q: What is your payment policy?
-        a: We accept T/T bank transfer and credit card. For prototypes and small orders
-          we may require 100% payment in advance. For mass production, a 30%
-          deposit and 70% balance before shipment is typical.
+        a: >-
+          We accept T/T bank transfer and credit card. For prototypes and small
+          orders we may require 100% payment in advance. For mass production, a
+          30% deposit and 70% balance before shipment is typical.
   - category: Ordering & MOQ
     items:
       - q: What is your minimum order quantity (MOQ)?
-        a: Our MOQ is flexible and low. For prototype boards we can start from as few as
-          5 pieces. For mass production, we will advise a practical MOQ based on
-          your design to keep your unit cost low.
+        a: >-
+          Our MOQ is flexible and low. For prototype boards we can start from as
+          few as 5 pieces. For mass production, we will advise a practical MOQ
+          based on your design to keep your unit cost low.
       - q: Can you produce prototypes?
-        a: Yes. We offer fast prototype services with lead times as short as 24 hours
-          for simple double-sided boards.
+        a: >-
+          Yes. We offer fast prototype services with lead times as short as 24
+          hours for simple double-sided boards.
       - q: Can I order small quantities for testing?
-        a: Absolutely. We encourage customers to test with a small first order before
-          scaling up production.
+        a: >-
+          Absolutely. We encourage customers to test with a small first order
+          before scaling up production.
       - q: Can you handle mixed orders with different products?
-        a: Yes, in most cases we can combine multiple products into one order to help
-          you save on shipping costs.
+        a: >-
+          Yes, in most cases we can combine multiple products into one order to
+          help you save on shipping costs.
   - category: Lead Time & Delivery
     items:
       - q: How long is the production lead time?
-        a: Prototype lead time is 24-72 hours depending on complexity. Mass production
-          typically takes 5-15 working days depending on the number of layers
-          and quantity.
+        a: >-
+          Prototype lead time is 24-72 hours depending on complexity. Mass
+          production typically takes 5-15 working days depending on the number
+          of layers and quantity.
       - q: Which shipping methods do you offer?
-        a: We ship worldwide via DHL, FedEx, UPS, TNT for express, and air or sea
+        a: >-
+          We ship worldwide via DHL, FedEx, UPS, TNT for express, and air or sea
           freight for larger volumes. You can choose your preferred carrier.
       - q: Do you provide tracking information?
-        a: Yes, we provide full tracking details for every shipment so you can follow
-          your order from our factory to your door.
+        a: >-
+          Yes, we provide full tracking details for every shipment so you can
+          follow your order from our factory to your door.
       - q: Can you ship on our account (customer's DHL/FedEx account)?
-        a: Yes. If you have your own courier account, we can ship using your account
-          number to reduce your shipping costs.
+        a: >-
+          Yes. If you have your own courier account, we can ship using your
+          account number to reduce your shipping costs.
   - category: Quality & Certifications
     items:
       - q: What quality certifications do you have?
-        a: We are certified to ISO 9001, ISO 14001, IATF 16949 and UL. All our boards
-          are RoHS and REACH compliant.
+        a: >-
+          We are certified to ISO 9001, ISO 14001, IATF 16949 and UL. All our
+          boards are RoHS and REACH compliant.
       - q: How do you ensure quality?
-        a: We implement a strict quality control system including incoming material
-          inspection, automated optical inspection (AOI), 100% electrical
-          testing, and final inspection per IPC standards.
+        a: >-
+          We implement a strict quality control system including incoming
+          material inspection, automated optical inspection (AOI), 100%
+          electrical testing, and final inspection per IPC standards.
       - q: Do you provide test reports?
-        a: Yes, we can provide electrical test reports, impedance reports and material
-          certificates with your order on request.
+        a: >-
+          Yes, we can provide electrical test reports, impedance reports and
+          material certificates with your order on request.
       - q: What happens if there is a quality problem?
-        a: We stand behind every order with a warranty. If you find a defect caused by
-          our manufacturing, we will repair or replace the affected boards at no
-          cost.
+        a: >-
+          We stand behind every order with a warranty. If you find a defect
+          caused by our manufacturing, we will repair or replace the affected
+          boards at no cost.
   - category: Technical Support
     items:
       - q: What file formats do you accept?
-        a: We accept Gerber (RS-274X), ODB++, and PCB design files such as Altium,
-          Eagle, KiCad and PADS.
+        a: >-
+          We accept Gerber (RS-274X), ODB++, and PCB design files such as
+          Altium, Eagle, KiCad and PADS.
       - q: Can you help with design review?
-        a: Yes. Our engineering team provides a free design-for-manufacture (DFM) review
-          and will flag any potential issues before production.
+        a: >-
+          Yes. Our engineering team provides a free design-for-manufacture (DFM)
+          review and will flag any potential issues before production.
       - q: Can you assemble PCBs (PCBA service)?
-        a: Yes, we offer full turnkey PCB assembly services including component
+        a: >-
+          Yes, we offer full turnkey PCB assembly services including component
           sourcing, SMT and through-hole assembly, and testing.
       - q: Do you offer value-added services?
-        a: We offer SMT assembly, component sourcing, testing, conformal coating, and
-          custom packaging according to your needs.
+        a: >-
+          We offer SMT assembly, component sourcing, testing, conformal coating,
+          and custom packaging according to your needs.
+  - category: '000000000'
+    items: []
+  - items:
+      - q: '0000'
+        a: '0000'
+  - category: '000000000'
+    items:
+      - q: '00000000'
+        a: '000000000'
