@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/patch-oauth-scope.mjs",
     "preview": "wrangler dev",
     "astro": "astro",
     "deploy": "wrangler deploy"
